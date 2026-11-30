@@ -1,21 +1,17 @@
 {
   "name": "assembly",
-  "description": "The software factory: a deployment of que-pasa. Its types, notes and agents, on basis. Never published.",
+  "description": "assembly's door: a caller with no shell works on code in worktrees of assembly's clones, one verb per action. Never published.",
   "private": true,
   "type": "module",
   "packageManager": "npm@11.21.3",
   "engines": {
     "node": ">=22.18"
   },
-  "exports": "./schema.ts",
   "scripts": {
-    "lint": "basis lint",
     "test": "vitest run"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
-    "@mku1tra/basis": "^0.30.0",
-    "@mku1tra/it": "^0.9.0",
     "@types/node": "22.20.5",
     "eslint": "10.15.0",
     "eslint-plugin-sonarjs": "4.2.2",
@@ -26,19 +22,5 @@
     "typescript-eslint": "8.74.0",
     "vite": "8.3.8",
     "vitest": "5.1.1"
-  },
-  "dependencies": {
-    "@earendil-works/pi-ai": "1.5.0",
-    "@earendil-works/pi-durable": "1.5.0",
-    "@mku1tra/que-pasa": "^0.7.9",
-    "@opentelemetry/api": "1.10.0",
-    "@opentelemetry/context-async-hooks": "3.0.0",
-    "@opentelemetry/core": "3.0.0",
-    "@opentelemetry/otlp-transformer": "0.300.0",
-    "@opentelemetry/resources": "3.0.0",
-    "@opentelemetry/sdk-trace": "3.0.0",
-    "@opentelemetry/semantic-conventions": "1.43.0",
-    "yaml": "2.9.1",
-    "zod": "4.6.7"
   }
 }

@@ -13,7 +13,7 @@ export default defineConfig([
     languageOptions: { globals: globals.node },
   },
   tseslint.configs.recommended,
-  // A promise is awaited, returned, or marked `void` on purpose: the loop starts work without waiting, and says so.
+  // A promise is awaited, returned, or marked `void` on purpose: work started without waiting says so.
   {
     files: ["**/*.ts"],
     languageOptions: {

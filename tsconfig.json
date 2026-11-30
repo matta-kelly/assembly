@@ -13,14 +13,5 @@
     "skipLibCheck": true,
     "types": ["node"]
   },
-  "include": [
-    "factory",
-    "workspace",
-    "work",
-    "scripts",
-    "schema.ts",
-    "basis.config.ts",
-    "eslint.config.ts",
-    "vitest.config.ts"
-  ]
+  "include": ["door", "eslint.config.ts", "vitest.config.ts"]
 }

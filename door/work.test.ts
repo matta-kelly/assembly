@@ -19,7 +19,7 @@ let d: Desk;
 let calls: string;
 let path: string | undefined;
 
-// A repo on crate as the factory's clone has it: a bare `server` with main, and its clone under the repos.
+// A repo on crate as assembly's clone has it: a bare `server` with main, and its clone under the repos.
 beforeEach(() => {
   const root = mkdtempSync(join(tmpdir(), "work-"));
   const bare = join(root, "server", "app.git");

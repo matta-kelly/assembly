@@ -1,7 +1,7 @@
 /**
  * Work on code through the door: a caller's own worktree of a repo on crate, its files, and crate's commands on it. Each
  * verb is one action, so a caller can gate each on its own (loke's tools). A worktree is a branch of the repo's clone
- * under ASSEMBLY_REPOS, kept in the factory's home (ASSEMBLY_HOME/worktrees/<name>), so podman sees it at the same path.
+ * under ASSEMBLY_REPOS, kept in the door's home (ASSEMBLY_HOME/worktrees/<name>), so podman sees it at the same path.
  * What runs, runs in the worktree's crate workspace, made as an attempt's: walled, no route, no way out. A change
  * leaves only through `land`, crate's merge queue, like every change.
  *
@@ -27,8 +27,10 @@ import {
   writeFileSync,
 } from "node:fs";
 import { dirname, join, relative, resolve, sep } from "node:path";
-import { sh } from "../sh.ts";
-import { fullSuite } from "../repos/repo.ts";
+import { sh } from "./sh.ts";
+
+/** A repo's full suite on crate: its check set, every set. */
+const fullSuite = ["scripts/check.sh", "all"];
 
 /** The verbs of work, in the order above. */
 export const workVerbs = [
@@ -205,7 +207,7 @@ export async function work(
     case "check": {
       const command =
         verb === "check"
-          ? fullSuite.split(" ")
+          ? fullSuite
           : [second, ...rest].filter((w): w is string => !!w);
       if (command.length === 0) return no("a command is needed");
       const notUp = await up(at);

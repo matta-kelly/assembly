@@ -11,11 +11,9 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 # 1. The sets, cheapest first. The first failure ends the run.
-sets="lint code"
+sets="code"
 
 # 2. Each set's commands.
-# The notes lint, from each root: assembly's, which reads the work types through its import, then work's own, alone.
-set_lint() { npm run --silent lint && npx basis lint work/types; }
 # The code: types, lint, format and tests.
 set_code() {
   npx tsc --noEmit &&
