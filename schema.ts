@@ -1,8 +1,8 @@
 /**
  * assembly: the software factory's schema, on basis. It defines no types of its own: its agents' notes are of it's type
- * role, and the issue, plan and cl it runs are of work, the package of the work's types in work/, which other graphs
- * install from npm and assembly imports from its source. The work itself is in the graphs that import work: assembly
- * reads those notes by path, and holds none. It imports it for the root note's type and the role.
+ * role, and the issue, plan and cl it runs are of work, the schema of the work's types in work/. The work itself is in
+ * the notes repo: assembly reads those notes by path, and holds none. It imports work for the root note's type and the
+ * role.
  */
 
 import { defineSchema } from "@mku1tra/basis";

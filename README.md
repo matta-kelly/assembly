@@ -14,7 +14,7 @@ Two folders, after que-pasa's workspace layout: who the agents are, and the host
   - `repos/`: git: worktrees, the land, the notes, version moves and dev images
   - `cli/`: the factory's command line, one module per command
   - `Containerfile`: the orchestrator's image
-- `work/`: the work types package (`@mku1tra/work`)
+- `work/`: the work types: issue, plan and cl, with objective and the abstract work, and the rules their notes are held to
 
 Unit tests sit beside each file, with git and podman faked; the e2e tests are `*.e2e.test.ts`.
 

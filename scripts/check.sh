@@ -16,10 +16,9 @@ sets="lint code"
 # 2. Each set's commands.
 # The notes lint, from each root: assembly's, which reads the work types through its import, then work's own, alone.
 set_lint() { npm run --silent lint && npx basis lint work/types; }
-# The code: types, the work package's build as npm publishes it, lint, format and tests.
+# The code: types, lint, format and tests.
 set_code() {
   npx tsc --noEmit &&
-    npm run --silent build --prefix work &&
     npx eslint &&
     npx prettier --check . &&
     npx vitest run

@@ -24,7 +24,7 @@ assembly: the software factory. The process every change moves through, from a s
 
 - [[point-b]]: what it is for, through [[software-factory-v2]]
 - the states: the bar, what good looks like at each level, each a note an agent has in its context
-	- the work's: [[issue]], [[plan]] and [[cl]], the type notes of `@mku1tra/work`, in `work/types/`
+	- the work's: [[issue]], [[plan]] and [[cl]], the type notes of the work, in `work/types/`
 	- the factory's, in `workspace/types/`: [[tests]] and [[code]], what the change is judged by; [[changelist]], one change to main; [[playbook]], a proven way to cut or build one kind of change; [[lint]], the check that does not run code
 	- [[terms]]: the words they are written in, each with one meaning
 	- [[bench]]: the sandbox a builder works in, and what happens to what it leaves there
@@ -170,7 +170,7 @@ Each level of the V has a check, met in this order.
 The model: the four things that travel with a job, each with its rules in the process, its store behind an effect, and its moves in the engine.
 
 - spec: the notes that say what must be true: the issue, the plan and its cls, in kinetic, the notes repo. The only spec: the ledger holds no copy of it
-	- types: [[issue]], [[plan]] and [[cl]], with [[objective]] and the abstract [[work]], in `work/`: the package `@mku1tra/work`, which holds the types and no notes. A graph that holds work imports it, so work is in any repo, with or without the factory
+	- types: [[issue]], [[plan]] and [[cl]], with [[objective]] and the abstract [[work]], in `work/`: the work's schema, which holds the types and no notes
 	- shapes: held by the process. `factory/repos/notes.ts` reads them at a commit of the notes' main, never from a working tree
 	- the commit: each attempt fetches the notes' main as it starts and pins its commit on the attempt, so its note and every review's input are the spec as it was then, and an edit is read by the next attempt
 	- writes: the engine writes only the notes of a spec the factory's planner made, in kinetic's format, and lands them on the notes' main as the issue's land ([[#The dock]]). No note's `status` is written: the ledger is the status. A finding is never written into a note
@@ -304,7 +304,7 @@ An attempt: one step on one item, at the item's bench. Its run and its workspace
 Where it meets other systems, and what crosses each.
 
 - [[que-pasa]]: the harness. assembly gives it agents, each with its tools and its middleware, a conversation per agent on each item, a model per run; it gives back the result and the usage, keeps the conversation and the run across a stop, and traces it. `@mku1tra/que-pasa` on npm, by version range
-- [[kinetic]]: the work, the notes repo (`ASSEMBLY_NOTES`, else kinetic among the clones). The spec is kinetic's, of the types of `@mku1tra/work`, which kinetic imports from npm; assembly is its controller, and the ledger is the status, keyed by the note's name. Kinetic lints the notes where they live; assembly reads them at a commit of its main, pinned on each attempt, and writes only the notes of a spec its planner made, which land on its main as any change does
+- [[kinetic]]: the work, the notes repo (`ASSEMBLY_NOTES`, else kinetic among the clones). The spec is kinetic's, of the work's types; assembly is its controller, and the ledger is the status, keyed by the note's name. Kinetic lints the notes where they live; assembly reads them at a commit of its main, pinned on each attempt, and writes only the notes of a spec its planner made, which land on its main as any change does
 - evals: the traces and the ledger, read later. Scores and labels are their own records, keyed by trace or span id
 - the model provider: pi-ai's Fireworks provider. Its key, `FIREWORKS_API_KEY`, reaches the orchestrator only, never a sandbox, through its environment: `factory run` refuses to start without it. The server's Quadlet fills it from the account's `keys.env`. `just smoke-model` makes one real call per model
 - the server: monkeybusiness, where the factory runs, declared in [[dazoo]] (`nodes/mutable/monkeybusiness/users/assembly/`)
